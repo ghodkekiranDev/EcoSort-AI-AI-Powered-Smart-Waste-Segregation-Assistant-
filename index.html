@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EcoSort AI | Smart Waste Segregation</title>
+
+    <!-- Connect CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Connect JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js" defer></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"
+        defer></script>
+
+    <script src="js/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header>
+        <nav class="navbar">
+
+            <div class="logo">
+                🌱 EcoSort <span>AI</span>
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Waste Categories</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+
+
+            <a href="#scanner" class="nav-button">
+                Scan Waste
+            </a>
+
+        </nav>
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <p class="hero-tag">
+                    🌍 SMART TECHNOLOGY FOR A GREENER PLANET
+                </p>
+
+                <h1>
+                    Don't Just Throw It.
+                    <span>Know Where It Goes!</span>
+                </h1>
+
+                <p class="hero-description">
+                    Meet EcoSort AI – your smart waste segregation
+                    assistant. Upload a waste image, let AI identify
+                    it, and discover the correct way to dispose of it.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#scanner" class="primary-button">
+                        ♻ Scan Your Waste
+                    </a>
+
+                    <a href="#how-it-works" class="secondary-button">
+                        Explore How It Works
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+
+                <div class="eco-illustration">
+                    ♻️
+                </div>
+
+                <h3>Make Every Waste Count!</h3>
+
+                <p>Small Actions. Big Environmental Impact.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SCANNER SECTION ================= -->
+
+
+
+        <section id="scanner" class="scanner-section">
+
+            <div class="section-heading">
+                <h2>AI Waste Scanner</h2>
+                <p>Upload an image and let EcoSort AI identify your waste.</p>
+            </div>
+
+            <div class="scanner-box">
+
+                <h3>Upload Your Waste Image</h3>
+
+                <input type="file" id="imageUpload" accept="image/*">
+
+                <div id="image-preview">
+                    <img id="preview" src="" alt="Waste image preview" style="display: none; max-width: 250px;">
+                </div>
+
+                <button id="analyzeBtn" type="button" disabled>
+                    Analyze Waste
+                </button>
+
+                <div id="loading"></div>
+
+
+                <div id="result">
+                    <h3>AI Prediction</h3>
+
+                    <p id="prediction">Upload an image to begin.</p>
+
+                    <p id="confidence"></p>
+
+                    <div id="disposalGuide">
+                        <h3>♻️ Smart Disposal Guide</h3>
+                        <p>Disposal instructions will appear here after analysis.</p>
+                    </div>
+                </div>
+
+
+
+
+
+                <!-- SMART DUSTBIN ANIMATION -->
+
+                <div id="wasteAnimation" class="waste-animation" hidden>
+
+                    <h3>🎯 Your Waste Belongs Here!</h3>
+
+                    <p id="binCategory">Recommended Dustbin</p>
+
+                    <div class="animation-stage">
+
+                        <!-- Uploaded Waste Image -->
+                        <div class="animation-waste" id="animationWaste">
+                            <img id="animationWasteImage" src="" alt="Uploaded waste">
+                        </div>
+
+                        <!-- Arrow -->
+                        <div class="animation-arrow">➜</div>
+
+                        <!-- Animated Dustbin -->
+                        <div class="dustbin-container">
+
+                            <div class="dustbin-lid" id="dustbinLid"></div>
+
+                            <div class="dustbin-body">
+                                <span id="dustbinIcon">♻️</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Animation Result -->
+                    <div id="animationMessage" class="animation-message">
+                        Your waste is going to the correct bin!
+                    </div>
+
+                    <h3 id="successMessage">
+                        Correct Bin Found! Keep Our Planet Clean 🌱
+                    </h3>
+
+                </div>
+            </div>
+
+
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SMART RECYCLABILITY CHECKER -->
+
+        <section id="recyclability" class="recyclability-section">
+
+            <div class="section-heading">
+                <h2>♻️ Smart Recyclability Checker</h2>
+                <p>Find out whether your waste can be recycled, reused or needs special disposal.</p>
+            </div>
+
+            <div class="recyclability-card">
+
+                <h3>Check Your Waste Condition</h3>
+
+                <p>Select the current condition of your waste item:</p>
+
+                <div class="condition-options">
+
+                    <label class="condition-option">
+                        <input type="radio" name="wasteCondition" value="clean">
+                        <span>✅ Clean</span>
+                    </label>
+
+                    <label class="condition-option">
+                        <input type="radio" name="wasteCondition" value="wet">
+                        <span>💧 Wet</span>
+                    </label>
+
+                    <label class="condition-option">
+                        <input type="radio" name="wasteCondition" value="dirty">
+                        <span>🍽️ Dirty</span>
+                    </label>
+
+                    <label class="condition-option">
+                        <input type="radio" name="wasteCondition" value="damaged">
+                        <span>⚠️ Damaged</span>
+                    </label>
+
+                </div>
+
+                <button id="checkRecycleBtn" type="button">
+                    Check Recyclability
+                </button>
+
+                <div id="recycleResult">
+                    <h3>Recyclability Result</h3>
+                    <p id="recycleStatus">
+                        Select a waste condition to get started.
+                    </p>
+                    <p id="recycleAdvice"></p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+
+        <!-- ================= WASTE CATEGORIES ================= -->
+
+        <section class="categories-section" id="categories">
+
+            <div class="section-heading">
+
+                <p class="section-tag">KNOW YOUR WASTE</p>
+
+                <h2>Waste Categories</h2>
+
+                <p>
+                    Different waste requires different disposal methods.
+                </p>
+
+            </div>
+
+            <div class="category-container">
+
+                <div class="category-card">
+                    <div class="category-icon">🍃</div>
+                    <h3>Organic Waste</h3>
+                    <p>Fruit peels, vegetables and leftover food.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🧴</div>
+                    <h3>Plastic Waste</h3>
+                    <p>Plastic bottles, containers and packaging.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">📄</div>
+                    <h3>Paper Waste</h3>
+                    <p>Newspapers, cardboard and paper sheets.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🥫</div>
+                    <h3>Metal Waste</h3>
+                    <p>Aluminium cans and metal objects.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🍾</div>
+                    <h3>Glass Waste</h3>
+                    <p>Glass bottles and glass containers.</p>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-icon">🔋</div>
+                    <h3>E-Waste</h3>
+                    <p>Batteries, old phones and electronic devices.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HOW IT WORKS ================= -->
+
+        <section class="how-section" id="how-it-works">
+
+            <div class="section-heading">
+
+                <p class="section-tag">SIMPLE PROCESS</p>
+
+                <h2>How EcoSort AI Works</h2>
+
+                <p>
+                    Smart waste management in just four simple steps.
+                </p>
+
+            </div>
+
+            <div class="steps-container">
+
+                <div class="step-card">
+                    <div class="step-icon">📤</div>
+                    <h3>01. Upload</h3>
+                    <p>Upload an image of your waste.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">🤖</div>
+                    <h3>02. Analyze</h3>
+                    <p>AI analyzes the uploaded image.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">♻️</div>
+                    <h3>03. Identify</h3>
+                    <p>Discover the waste category.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">🌱</div>
+                    <h3>04. Dispose</h3>
+                    <p>Follow the recommended disposal method.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ABOUT SECTION ================= -->
+
+        <section class="about-section" id="about">
+
+            <h2>Let's Build a Greener Tomorrow!</h2>
+
+            <p>
+                EcoSort AI combines artificial intelligence
+                and environmental awareness to encourage
+                responsible waste management.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-logo">
+            🌱 EcoSort AI
+        </div>
+
+        <p>
+            Smart Waste Segregation for a Sustainable Future.
+        </p>
+
+        <p class="copyright">
+            © 2026 EcoSort AI. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+
+</body>
+
+</html>

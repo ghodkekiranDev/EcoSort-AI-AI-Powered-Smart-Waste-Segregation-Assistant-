@@ -1,0 +1,1240 @@
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f7faf7;
+    color: #24352a;
+    line-height: 1.6;
+}
+
+:root {
+    --primary: #176b43;
+    --secondary: #2da66a;
+    --light-green: #e7f5eb;
+    --dark: #173c2a;
+    --white: #ffffff;
+    --text: #65756a;
+}
+
+
+/* =====================================
+   2. NAVIGATION BAR
+===================================== */
+
+header {
+    background-color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+.nav-button {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 11px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background-color: var(--secondary);
+    transform: translateY(-2px);
+}
+
+
+/* =====================================
+   3. HERO SECTION
+===================================== */
+
+.hero {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-tag,
+.section-tag {
+    color: var(--secondary);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--secondary);
+    display: block;
+}
+
+.hero-description {
+    color: var(--text);
+    font-size: 17px;
+    max-width: 550px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.primary-button {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.primary-button:hover {
+    background-color: var(--secondary);
+    transform: translateY(-3px);
+}
+
+.secondary-button {
+    border: 2px solid var(--primary);
+    color: var(--primary);
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.secondary-button:hover {
+    background-color: var(--light-green);
+}
+
+
+/* =====================================
+   4. HERO IMAGE AREA
+===================================== */
+
+.hero-image {
+    flex: 1;
+    min-height: 350px;
+    background: linear-gradient(135deg, #d7f3df, #a7ddb9);
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.eco-illustration {
+    font-size: 120px;
+    margin-bottom: 15px;
+}
+
+.hero-image h3 {
+    font-size: 25px;
+    color: var(--dark);
+}
+
+.hero-image p {
+    color: var(--text);
+    margin-top: 8px;
+}
+
+
+/* =====================================
+   5. SECTION COMMON STYLING
+===================================== */
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 45px;
+    padding: 0 20px;
+}
+
+.section-heading h2 {
+    font-size: 36px;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.section-heading > p:last-child {
+    color: var(--text);
+    font-size: 16px;
+}
+
+
+/* =====================================
+   6. SCANNER SECTION
+===================================== */
+
+.scanner-section {
+    padding: 80px 30px;
+    background-color: var(--white);
+}
+
+.scanner-box {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+    background-color: #f1f9f3;
+    border: 2px dashed #8bc99e;
+    border-radius: 20px;
+    padding: 55px 25px;
+}
+
+.scanner-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.scanner-box h3 {
+    font-size: 25px;
+    color: var(--dark);
+    margin-bottom: 12px;
+}
+
+.scanner-box > p {
+    color: var(--text);
+    margin-bottom: 25px;
+}
+
+.scanner-box .small-text {
+    font-size: 12px;
+    margin: 15px 0 0;
+}
+
+
+/* =====================================
+   7. WASTE CATEGORIES
+===================================== */
+
+.categories-section {
+    padding: 85px 30px;
+}
+
+.category-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.category-card {
+    background-color: var(--white);
+    padding: 30px 22px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eaf0eb;
+    transition: 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(23, 107, 67, 0.12);
+    border-color: #a7ddb9;
+}
+
+.category-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    color: var(--primary);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.category-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+
+/* =====================================
+   8. HOW IT WORKS
+===================================== */
+
+.how-section {
+    background-color: var(--light-green);
+    padding: 85px 30px;
+}
+
+.steps-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.step-card {
+    background-color: var(--white);
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.step-card:hover {
+    transform: translateY(-6px);
+}
+
+.step-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.step-card h3 {
+    color: var(--primary);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.step-card p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+
+/* =====================================
+   9. ABOUT SECTION
+===================================== */
+
+.about-section {
+    background: linear-gradient(135deg, #176b43, #2da66a);
+    color: var(--white);
+    text-align: center;
+    padding: 75px 25px;
+}
+
+.about-section h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 16px;
+}
+
+
+/* =====================================
+   10. FOOTER
+===================================== */
+
+footer {
+    background-color: #123b29;
+    color: var(--white);
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #c2d8ca;
+    font-size: 14px;
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   11. RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .category-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 55px 20px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-image {
+        width: 100%;
+        min-height: 260px;
+    }
+
+    .eco-illustration {
+        font-size: 85px;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .category-container {
+        grid-template-columns: 1fr;
+    }
+
+    .steps-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-section h2 {
+        font-size: 27px;
+    }
+}
+
+.preview-container {
+    margin-top: 20px;
+    text-align: center;
+}
+
+#imagePreview {
+    display: none;
+    width: 250px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin: 15px auto;
+    border: 3px solid #2da66a;
+}
+
+#wasteImage {
+    margin-top: 20px;
+    padding: 10px;
+    max-width: 100%;
+}
+
+#uploadMessage {
+    margin-top: 15px;
+    color: #176b43;
+    font-weight: bold;
+}
+
+
+
+/* Smart Disposal Guide */
+
+#disposalGuide {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: #eaf7ee;
+    border: 1px solid #c8e6d0;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+#disposalGuide h3 {
+    color: #176b43;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+#disposalGuide p {
+    color: #354b3c;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+#disposalGuide strong {
+    color: #176b43;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    #disposalGuide {
+        padding: 18px;
+    }
+
+    #disposalGuide h3 {
+        font-size: 19px;
+    }
+
+    #disposalGuide p {
+        font-size: 14px;
+    }
+}
+
+
+
+/* Analyze Waste Button */
+
+#analyzeBtn {
+    display: block;
+    width: 220px;
+    padding: 14px 25px;
+    margin: 25px auto;
+    background: linear-gradient(135deg, #176b43, #2da66a);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 12px rgba(23, 107, 67, 0.2);
+}
+
+/* Hover Effect */
+
+#analyzeBtn:hover {
+    background: linear-gradient(135deg, #125735, #218653);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(23, 107, 67, 0.3);
+}
+
+/* Click Effect */
+
+#analyzeBtn:active {
+    transform: scale(0.97);
+}
+
+/* Disabled Button */
+
+#analyzeBtn:disabled {
+    background: #aab8ae;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+
+
+/* Image Upload Styling */
+
+#imageUpload {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 15px;
+    background-color: #f0faf3;
+    border: 2px dashed #2da66a;
+    border-radius: 12px;
+    cursor: pointer;
+    color: #176b43;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+/* Upload Hover Effect */
+
+#imageUpload:hover {
+    background-color: #e0f3e7;
+    border-color: #176b43;
+}
+
+/* Choose File Button */
+
+#imageUpload::file-selector-button {
+    padding: 10px 18px;
+    margin-right: 12px;
+    background-color: #176b43;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+#imageUpload::file-selector-button:hover {
+    background-color: #2da66a;
+}
+
+/* Image Preview */
+
+#image-preview {
+    margin: 25px auto;
+    text-align: center;
+}
+
+/* Preview Image */
+
+#preview {
+    display: block;
+    max-width: 250px;
+    max-height: 250px;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 15px auto;
+    padding: 8px;
+    background: white;
+    border: 3px solid #2da66a;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+#preview:hover {
+    transform: scale(1.04);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    #imageUpload {
+        max-width: 100%;
+        font-size: 12px;
+    }
+
+    #preview {
+        max-width: 200px;
+    }
+}
+
+
+/* AI Prediction Result Styling */
+
+#result {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: #ffffff;
+    border: 1px solid #dcebe0;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+}
+
+/* Result Heading */
+
+#result > h3 {
+    color: #176b43;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Prediction Text */
+
+#prediction {
+    display: inline-block;
+    padding: 12px 22px;
+    background-color: #e7f5eb;
+    color: #176b43;
+    font-size: 20px;
+    font-weight: bold;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+/* Confidence Percentage */
+
+#confidence {
+    color: #2da66a;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0 20px;
+}
+
+/* Loading Message */
+
+#loading {
+    color: #176b43;
+    font-weight: 600;
+    margin: 15px 0;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    #result {
+        padding: 18px;
+        margin: 20px 10px;
+    }
+
+    #result > h3 {
+        font-size: 21px;
+    }
+
+    #prediction {
+        font-size: 17px;
+    }
+
+    #confidence {
+        font-size: 16px;
+    }
+}
+
+
+/* Professional AI Scanner Card */
+
+.scanner-section {
+    padding: 70px 20px;
+    background: #f0f8f2;
+}
+
+.scanner-box {
+    max-width: 850px;
+    margin: 35px auto 0;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1px solid #dcebe0;
+    box-shadow: 0 10px 35px rgba(23, 107, 67, 0.10);
+    text-align: center;
+}
+
+.scanner-box h3 {
+    color: #176b43;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+/* Scanner spacing */
+
+.scanner-box #imageUpload {
+    margin-top: 25px;
+}
+
+.scanner-box #image-preview {
+    margin: 25px auto;
+}
+
+/* Scanner mobile design */
+
+@media (max-width: 600px) {
+    .scanner-section {
+        padding: 45px 12px;
+    }
+
+    .scanner-box {
+        padding: 22px 15px;
+        border-radius: 15px;
+    }
+
+    .scanner-box h3 {
+        font-size: 21px;
+    }
+}
+
+
+/* AI Voice Assistant */
+
+.voice-section {
+    padding: 70px 20px;
+    background: #f0f8f2;
+}
+
+.voice-card {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.voice-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.voice-card h3 {
+    color: #176b43;
+    font-size: 25px;
+}
+
+.voice-card p {
+    color: #555;
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+#startVoiceBtn,
+.voice-button {
+    background: #176b43;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#startVoiceBtn:hover,
+.voice-button:hover {
+    background: #218653;
+}
+
+.voice-result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #eaf7ee;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.voice-result h4 {
+    color: #176b43;
+    margin-top: 12px;
+}
+
+#voiceStatus {
+    color: #176b43;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .voice-card {
+        padding: 22px 15px;
+    }
+}
+
+
+/* =================================
+   SMART RECYCLABILITY CHECKER
+================================= */
+
+.recyclability-section {
+    padding: 70px 20px;
+    background: #f4faf5;
+}
+
+.recyclability-card {
+    max-width: 750px;
+    margin: 30px auto 0;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.recyclability-card h3 {
+    color: #166534;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.recyclability-card p {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.condition-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.condition-option {
+    display: block;
+    cursor: pointer;
+}
+
+.condition-option input {
+    display: none;
+}
+
+.condition-option span {
+    display: block;
+    padding: 18px;
+    border: 2px solid #dce8df;
+    border-radius: 12px;
+    background: #f9fcf9;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.condition-option span:hover {
+    border-color: #16a34a;
+    background: #eaf7ed;
+}
+
+/* Selected condition */
+
+.condition-option input:checked + span {
+    border-color: #16a34a;
+    background: #dcfce7;
+    color: #166534;
+}
+
+/* Check button */
+
+#checkRecycleBtn {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#checkRecycleBtn:hover {
+    background: #15803d;
+    transform: translateY(-2px);
+}
+
+/* Result area */
+
+#recycleResult {
+    margin-top: 30px;
+    padding: 22px;
+    background: #f0fdf4;
+    border-radius: 12px;
+    border: 1px solid #bbf7d0;
+}
+
+#recycleResult h3 {
+    font-size: 21px;
+}
+
+#recycleStatus {
+    font-weight: 700;
+    color: #166534;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+    .recyclability-card {
+        padding: 22px 15px;
+    }
+
+    .condition-options {
+        grid-template-columns: 1fr;
+    }
+
+    #checkRecycleBtn {
+        width: 100%;
+    }
+}
+
+
+
+/* SMART DUSTBIN ANIMATION */
+
+.waste-animation {
+    margin-top: 30px;
+    padding: 25px;
+    background: #f0fff4;
+    border-radius: 15px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.waste-animation[hidden] {
+    display: none;
+}
+
+.waste-animation h3 {
+    color: #166534;
+    margin-bottom: 15px;
+}
+
+#binCategory {
+    font-size: 18px;
+    font-weight: bold;
+    color: #15803d;
+    margin-bottom: 25px;
+}
+
+.animation-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    min-height: 190px;
+    flex-wrap: wrap;
+}
+
+/* Uploaded waste image */
+
+.animation-waste {
+    width: 100px;
+    height: 100px;
+}
+
+.animation-waste img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+/* Arrow */
+
+.animation-arrow {
+    font-size: 35px;
+    color: #16a34a;
+}
+
+/* Dustbin */
+
+.dustbin-container {
+    position: relative;
+    width: 110px;
+    height: 130px;
+    margin-top: 15px;
+}
+
+.dustbin-body {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 90px;
+    height: 105px;
+    background: #16a34a;
+    border-radius: 8px 8px 15px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 38px;
+    color: white;
+    border: 4px solid #166534;
+}
+
+.dustbin-lid {
+    position: absolute;
+    top: 10px;
+    left: 5px;
+    width: 100px;
+    height: 15px;
+    background: #166534;
+    border-radius: 5px;
+    z-index: 2;
+    transform-origin: left center;
+}
+
+/* Success message */
+
+.animation-message {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #15803d;
+}
+
+#successMessage {
+    margin-top: 15px;
+    color: #166534;
+    font-size: 20px;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 600px) {
+    .animation-stage {
+        gap: 12px;
+    }
+
+    .animation-waste {
+        width: 75px;
+        height: 75px;
+    }
+
+    .dustbin-container {
+        transform: scale(0.85);
+    }
+}
+
+
+
+/* ANIMATION EFFECTS */
+
+/* Waste moves towards the dustbin */
+@keyframes moveWaste {
+    0% {
+        transform: translateX(0) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+
+    60% {
+        transform: translateX(80px) translateY(-20px)
+                   scale(0.8) rotate(20deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(120px) translateY(65px)
+                   scale(0.2) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* Dustbin lid opens */
+@keyframes openLid {
+    0%, 30% {
+        transform: rotate(0deg);
+    }
+
+    50%, 100% {
+        transform: rotate(-65deg);
+    }
+}
+
+/* Success message appears */
+@keyframes showSuccess {
+    0%, 75% {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Run animations when JavaScript adds this class */
+
+.play-animation .animation-waste {
+    animation: moveWaste 3s ease-in-out forwards;
+}
+
+.play-animation .dustbin-lid {
+    animation: openLid 3s ease-in-out forwards;
+}
+
+.play-animation #successMessage {
+    opacity: 0;
+    animation: showSuccess 3.5s ease forwards;
+}
+
+
+
+/* SELECTED WASTE CONDITION */
+
+.condition-card.active-condition {
+    border: 3px solid #16a34a;
+    background: #dcfce7;
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(22, 163, 74, 0.2);
+}
