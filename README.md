@@ -1,1 +1,1 @@
-# EcoSort-AI-AI-Powered-Smart-Waste-Segregation-Assistant-
+# EcoSort-AI-Powered-Smart-Waste-Segregation-Assistant-
